@@ -1,0 +1,16 @@
+# 特徵擷取（feature_extraction/）實際使用的版本，Python 3.13
+# 另外需要 ffmpeg 與 Deno（yt-dlp 下載 YouTube 用）
+# NVIDIA 顯示卡請先安裝 GPU 版 PyTorch：
+#   pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cu128
+torch==2.11.0
+openai-whisper==20250625
+yt-dlp[default]==2026.12.6
+jieba==0.42.1
+opencc-python-reimplemented==0.1.7
+opencv-python==5.1.0.95
+scipy==1.18.1
+numpy==2.5.5
+pandas==3.1.2
+openpyxl==3.1.5
+tabulate==0.10.0
+ipykernel  # 只有用 VS Code 或 Jupyter 開啟筆記本時需要

@@ -1,0 +1,4 @@
+* text=auto
+# Windows 批次檔需要 CRLF 換行
+*.bat text eol=crlf
+*.xlsx binary
