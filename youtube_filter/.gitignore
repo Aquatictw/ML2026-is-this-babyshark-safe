@@ -1,0 +1,3 @@
+/extension/vision.onnx
+/extension/ort-wasm-simd.wasm
+/*.zip

@@ -1,0 +1,9 @@
+OpenAI CLIP ViT-B/32. MIT. See LICENSE-CLIP.txt.
+https://github.com/openai/CLIP
+ONNX quantization from Xenova/clip-vit-base-patch32 (model card license MIT)
+https://huggingface.co/Xenova/clip-vit-base-patch32/tree/6b7c523703ae26e39be4b03774966f8571c7f523
+File: onnx/vision_model_quantized.onnx (renamed vision.onnx).
+
+ONNX Runtime Web 1.17.3. MIT. See LICENSE-ORT.txt.
+https://github.com/microsoft/onnxruntime/tree/v1.17.3
+https://www.npmjs.com/package/onnxruntime-web/v/1.17.3
