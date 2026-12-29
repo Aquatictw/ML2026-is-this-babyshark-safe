@@ -24,9 +24,9 @@ I2ML 期末專題，資工第 6 組 × 幼教第 1 組（Interdisciplinary Track
 | 路徑 | 內容 |
 |---|---|
 | `feature_extraction/` | 特徵擷取筆記本（v3）、批次程式、資料統計程式、Windows 安裝檔 |
-| `modeling/` | 主實驗筆記本與實驗規格 `PROTOCOL.md`（待加入） |
+| [`modeling/`](modeling/) | [主實驗筆記本](modeling/main_experiment.ipynb)、[實驗規格](modeling/PROTOCOL.md)與[建模套件版本](modeling/requirements.txt) |
 | `data/` | 評估表、影片特徵、合併後資料、影片清單 |
-| `results/` | Macro-F1 總表、混淆矩陣、逐片預測（待加入） |
+| [`results/`](results/) | [Macro-F1 總表](results/macro_f1.csv)、[混淆矩陣](results/warning_confusion.csv)與[逐片預測](results/predictions_video_stratified.csv) |
 | `requirements.txt` | 特徵擷取使用的套件版本 |
 
 ## 重現結果
@@ -43,7 +43,19 @@ cd ML2026-is-this-babyshark-safe
 
 ### 只重現模型結果
 
-不需要下載影片，也不需要顯示卡。（待加入 `modeling/` 後補上執行步驟）
+開啟 [主實驗筆記本](modeling/main_experiment.ipynb)，使用 CPU 即可。筆記本內含精簡後的評分及 24 項特徵，無須下載影片或重新擷取特徵。本機以 Python 3.9.6 和 scikit-learn 1.6.1 實測，兩次完整執行分別約 28 秒和 65 秒，不含安裝時間。
+
+1. 在專案根目錄使用 Python 3.9 至 3.12 建立獨立的建模環境，與特徵擷取用的 Python 3.13 分開。以下指令適用於 Windows PowerShell。在 macOS 或 Linux 上，第一行可使用 `python3`，第二行改成 `source .venv/bin/activate`。
+
+   ```powershell
+   python -m venv .venv
+   .\.venv\Scripts\Activate.ps1
+   python -m pip install -r modeling/requirements.txt jupyterlab
+   python -m jupyterlab modeling/main_experiment.ipynb
+   ```
+
+2. 在 JupyterLab 選擇該環境的 Python 核心，按 **Run → Run All Cells**。也可以把 `main_experiment.ipynb` 單獨上傳到 Colab，選 CPU 後執行全部。雲端預裝套件版本可能不同。
+3. 確認輸出出現 `OOF checks passed`。邏輯斯迴歸的整體提醒 Macro-F1 在影片分層應約為 0.506，在頻道分組應約為 0.358。筆記本會印出本次結果的暫存路徑，可與 [已保存的結果](results/) 比對。
 
 ### 從影片重新擷取特徵
 
